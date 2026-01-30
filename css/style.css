@@ -1,0 +1,1603 @@
+:root {
+    /* Colors */
+    --bg-main: #0a0b0d;
+    /* Deep Obsidian */
+    --bg-card: #141414;
+    /* Slightly Lighter */
+    --accent: #8c7b6c;
+    /* Antique Bronze */
+    --accent-light: #a89f91;
+    --text-main: #e5e5e5;
+    --text-sub: #888888;
+    --border: rgba(140, 123, 108, 0.2);
+
+    /* Typography - Impactful */
+    --font-serif: 'Noto Serif KR', serif;
+    --font-sans: 'Pretendard', sans-serif;
+
+    --h1-size: 4rem;
+    --h2-size: 3rem;
+    --h3-size: 2rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* --- Typography Utilities --- */
+h1,
+h2,
+h3 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.container {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* --- Global Header --- */
+/* --- Sidebar Navigation (Left) --- */
+.sidebar-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 50px;
+    background: transparent;
+    transition: all 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+    pointer-events: none;
+    /* Let clicks pass through to content */
+}
+
+.sidebar-nav.active {
+    width: 100%;
+    background: rgba(10, 11, 13, 0.98);
+    backdrop-filter: blur(20px);
+    align-items: center;
+    pointer-events: auto;
+}
+
+.sidebar-nav>* {
+    pointer-events: auto;
+}
+
+.sidebar-logo {
+    position: fixed;
+    /* Keep logo fixed even when scrolling if wanted, or absolute in nav */
+    top: 20px;
+    left: 50px;
+    z-index: 1002;
+    pointer-events: auto;
+}
+
+.sidebar-logo-img {
+    height: 80px;
+    /* Greatly enlarged */
+    width: auto;
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}
+
+.side-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    pointer-events: auto;
+    /* Ensure menu is clickable */
+    transition: all 0.6s ease;
+}
+
+.sidebar-nav.active .side-menu {
+    gap: 45px;
+    text-align: center;
+}
+
+.side-menu li {
+    position: relative;
+    padding-left: 20px;
+}
+
+.side-menu li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.15;
+    transition: all 0.3s ease;
+}
+
+.side-menu li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 400;
+    opacity: 0.5;
+    transition: all 0.4s ease;
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+}
+
+.sidebar-nav.active .side-menu li a {
+    font-size: 2.2rem;
+    /* Much larger in modal */
+    font-family: var(--font-serif);
+    font-weight: 600;
+}
+
+.side-menu li:hover a {
+    opacity: 0.8;
+}
+
+.side-menu li.active a {
+    opacity: 1;
+    font-weight: 700;
+    transform: translateX(5px);
+    display: inline-block;
+}
+
+.side-menu li.active::before {
+    opacity: 1;
+    background: var(--accent);
+    width: 6px;
+    height: 6px;
+}
+
+/* --- Menu Trigger Animation (X) --- */
+.menu-trigger.active span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-trigger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-trigger.active span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+}
+
+/* --- Top Menu Trigger (Right) --- */
+.top-menu-trigger {
+    position: fixed;
+    top: 53px;
+    /* Vertically centered with 80px logo at top: 20px */
+    right: 50px;
+    z-index: 1001;
+}
+
+.menu-trigger {
+    background: none;
+    border: none;
+    width: 30px;
+    height: 14px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.menu-trigger span {
+    width: 100%;
+    height: 1.5px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.menu-trigger:hover span:nth-child(2) {
+    transform: translateX(-5px);
+}
+
+.menu-trigger span {
+    width: 100%;
+    height: 2px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+/* --- 1. Hero Section (NO TEXT) --- */
+.section-hero {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hero video wrapper: always fill full viewport width */
+.section-hero > .video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100%;
+    overflow: hidden;
+}
+
+.video-background,
+.placeholder-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.section-hero video.video-background {
+    display: block;
+    width: 100vw;
+    height: 100%;
+    object-fit: cover;
+}
+
+.placeholder-video {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #444;
+    font-size: 1.2rem;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* --- 2. Case Selector (100vh Split) --- */
+.section-case-selector {
+    width: 100%;
+    height: 100vh;
+    /* Force Full Screen */
+    position: relative;
+}
+
+.split-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    /* Horizontal 3-column split */
+}
+
+.split-item {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: flex 0.5s ease;
+}
+
+.split-item:last-child {
+    border-right: none;
+}
+
+.split-item .bg-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Key for IMG tag scaling */
+    /* background-size/position removed as they are for CSS backgrounds */
+    filter: grayscale(100%) brightness(0.4) contrast(1.2);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.8s ease;
+    /* Custom heavyweight easing */
+    z-index: 1;
+}
+
+.split-item .content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.split-item h3 {
+    font-size: 2.5rem;
+    /* Impactful */
+    color: #fff;
+    margin-bottom: 5px;
+    transform: translateY(0);
+    transition: transform 0.5s;
+}
+
+.split-item .en {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    opacity: 0.7;
+}
+
+/* Hover Effects - Weighty & Stable */
+/* .split-item:hover {
+} */
+
+.split-item:hover .bg-img {
+    filter: grayscale(0%) brightness(0.9) contrast(1.1);
+    transform: scale(1.03);
+    /* Subtler zoom */
+    transition-duration: 0.8s;
+    /* Slower, heavier feel */
+}
+
+/* Dim others when one is hovered (Optional advanced touch, requires JS or sibling selector) */
+/* For now, just focus on the active one being stable */
+
+/* --- 3. Success Stories (100vh) --- */
+.section-success {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #1a1a1a;
+    background-image: url('../assets/images/DSC00785.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: scroll;
+    position: relative;
+    padding: 40px 0;
+    /* Reduced from 80px to fit in 100vh */
+}
+
+.section-success::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    /* 0.5에서 0.85로 심화 */
+    z-index: 1;
+}
+
+.section-success>* {
+    position: relative;
+    z-index: 2;
+}
+
+.section-content-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 0 0 280px;
+    /* Restored original padding */
+}
+
+.success-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    /* Slightly reduced from 80px */
+    padding: 30px 0;
+    /* Reduced from 60px */
+    min-height: 85vh;
+}
+
+.success-left {
+    flex: 0 0 420px;
+    /* 고정폭으로 안정감 부여 */
+    margin-right: auto;
+    /* 우측 요소를 밀어내어 좌측 쏠림 방지 */
+}
+
+.success-right {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 100%;
+    /* 전체 폭 활용 */
+}
+
+.section-header {
+    width: 100%;
+    margin-bottom: 20px;
+    /* Reduced specific margin */
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    padding-right: 60px;
+    /* 필터는 화면 끝에서 살짝 뗌 */
+}
+
+/* 좌측 인트로 스타일 고도화 */
+.success-intro .sub-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.success-intro h2 {
+    font-size: 3.2rem;
+    /* 크기 확대 */
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 40px;
+    /* 간격 확대 */
+    color: #fff;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+}
+
+.intro-text {
+    font-size: 1.15rem;
+    /* 가독성 위해 확대 */
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    /* Slight reduction */
+    margin-bottom: 30px;
+    /* Reduced margin */
+    /* 버튼과의 간격 확보 */
+    font-weight: 300;
+}
+
+.intro-text strong {
+    color: #fff;
+    /* 강조 텍스트 흰색으로 변경하여 대비 강화 */
+    font-weight: 600;
+}
+
+.btn-view-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 400;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(140, 123, 108, 0.4);
+    transition: all 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+    letter-spacing: 0.05em;
+}
+
+.btn-view-more:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    padding-right: 15px;
+}
+
+.carousel-footer {
+    width: 100%;
+    margin-top: 0;
+    /* Removed margin to reduce gap */
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 60px;
+    /* 컨트롤 버튼도 화면 끝에서 살짝 뗌 */
+}
+
+.carousel-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.slide-btn {
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.15);
+    /* Slightly more visible */
+    color: #fff;
+    cursor: pointer;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-size: 1.2rem;
+}
+
+.slide-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.2);
+    padding: 0 0 15px 0;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    font-size: 1.2rem;
+    margin-left: 50px;
+    border-radius: 0;
+    letter-spacing: 0.1em;
+    position: relative;
+    font-weight: 300;
+    font-family: var(--font-serif);
+}
+
+
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.tab-btn.active {
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+}
+
+.tab-btn.active::before {
+    display: none;
+}
+
+.tab-btn {
+    font-family: var(--font-sans);
+    /* 카테고리는 가독성 위해 산세리프 */
+    font-size: 1rem;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.05em;
+}
+
+.tab-btn.active::after {
+    width: 100%;
+}
+
+.tab-btn:hover:not(.active) {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.carousel-container {
+    width: 100%;
+    max-width: 1200px;
+    /* Increased to allow more visible cards */
+    overflow-x: auto;
+    padding: 0;
+    /* Handled by track */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    margin-right: -5%;
+    /* Allow it to bleed slightly to the right for natural flow */
+}
+
+.carousel-container::-webkit-scrollbar {
+    display: none;
+    /* Chrome/Safari */
+}
+
+.carousel-track {
+    display: flex;
+    gap: 35px;
+    /* 충분한 패딩으로 호버 시의 transform(scale, translateY) 및 box-shadow 짤림 방지 */
+    padding: 40px 60px 40px 40px;
+}
+
+.case-card {
+    flex: 0 0 340px;
+    height: 480px;
+    background: #f9f7f2;
+    /* 웜 크림/샴페인 배경색 */
+    padding: 0;
+    color: #1a1a1a;
+    border-radius: 12px;
+    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.case-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.case-card:hover {
+    transform: translateY(-20px) scale(1.02);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5);
+}
+
+.case-card:hover::after {
+    opacity: 1;
+}
+
+.card-inner {
+    padding: 60px 45px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* 수직 중앙 정렬로 밸런스 확보 */
+    box-sizing: border-box;
+}
+
+.card-header {
+    display: none;
+    /* 헤더 제거 */
+}
+
+.category-icon {
+    width: 40px;
+    height: 40px;
+    color: var(--accent);
+    opacity: 0.8;
+}
+
+.category-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.case-no {
+    font-size: 0.75rem;
+    color: #999;
+    font-family: var(--font-sans);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+}
+
+.case-badge {
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    /* 자간 확장으로 세련미 강조 */
+    margin-bottom: 20px;
+    display: block;
+    text-transform: uppercase;
+}
+
+.case-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+    line-height: 1.35;
+    color: #111;
+    /* 텍스트 딥 블랙 */
+    word-break: keep-all;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.case-result {
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 30px;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+}
+
+.card-divider {
+    width: 35px;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+}
+
+.case-summary {
+    color: #555;
+    /* 부드러운 차콜 그레이 */
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-footer {
+    display: none;
+    /* 푸터 제거 */
+}
+
+.attorney-tag {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.attorney-tag .label {
+    font-size: 0.65rem;
+    color: #bbb;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+}
+
+.attorney-tag .name {
+    font-size: 0.95rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.arrow-indicator {
+    font-size: 1.2rem;
+    color: #ddd;
+    transition: all 0.4s;
+}
+
+.case-card:hover .arrow-indicator {
+    color: var(--accent);
+    transform: translateX(5px);
+}
+
+
+/* --- 4. Representative (Sticky, Multi-screen height) --- */
+/* --- 5. Representative (50/50 Split) --- */
+.section-representative {
+    min-height: 100vh;
+    background: #000;
+    overflow: hidden;
+}
+
+.rep-split {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.rep-portrait {
+    width: 50%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.rep-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    filter: grayscale(100%) contrast(1.05);
+    will-change: auto;
+}
+
+.rep-info {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+}
+
+.info-inner {
+    width: 100%;
+    max-width: 600px;
+}
+
+.rep-title .ko {
+    display: block;
+    font-size: 1rem;
+    /* Slightly larger for Korean */
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    /* Reduced for Korean */
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.rep-name {
+    font-size: 3.5rem;
+    /* Reduced size for balance */
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.rep-lead {
+    font-size: 2rem;
+    /* Increased size for emphasis */
+    font-family: var(--font-serif);
+    line-height: 1.6;
+    margin-bottom: 20x;
+    color: #fff;
+    opacity: 0.95;
+}
+
+.rep-badges {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 40px;
+    max-width: 500px;
+}
+
+.badge-item {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px 0;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.badge-item::before {
+    content: '';
+    position: absolute;
+    left: -25px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 2px;
+    height: 0;
+    background: var(--accent);
+    transition: height 0.4s ease;
+}
+
+.badge-item:hover {
+    transform: translateX(10px);
+    border-bottom-color: var(--accent);
+}
+
+.badge-item:hover::before {
+    height: 60%;
+}
+
+.badge-item p {
+    font-size: 1.15rem;
+    color: #fff;
+    opacity: 0.6;
+    margin: 0;
+    font-weight: 400;
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+    transition: all 0.4s ease;
+}
+
+.badge-item:hover p {
+    opacity: 1;
+}
+
+/* --- 6. Hyunmoon's Promise --- */
+.section-promises {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #0d0e10 0%, #0a0b0d 100%);
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background text removed */
+.section-promises::before {
+    display: none;
+}
+
+.section-promises .container {
+    position: relative;
+    z-index: 2;
+}
+
+.section-promises .section-title {
+    text-align: center;
+    margin-bottom: 80px;
+    font-size: 3rem;
+    color: #fff;
+    position: relative;
+}
+
+.section-promises .section-title::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+    margin: 25px auto 0;
+}
+
+.promise-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.promise-card {
+    background: linear-gradient(180deg, #151619 0%, #0c0d0f 100%);
+    /* Slight gradient surface for visibility */
+    border: 1px solid rgba(140, 123, 108, 0.3);
+    /* Distinct bronze border */
+    border-top: 4px solid var(--accent);
+    /* Thicker golden line */
+    padding: 60px 30px 50px;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    /* Lift from background */
+}
+
+.promise-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 0%, rgba(140, 123, 108, 0.15), transparent 70%);
+    /* Stronger hover glow */
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.promise-card:hover::after {
+    opacity: 1;
+}
+
+.promise-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--accent);
+    /* Full accent color on hover */
+    background: #1a1b1e;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+
+
+.promise-card .card-header {
+    background: none;
+    /* Removed red background */
+    color: var(--accent);
+    padding: 0;
+    font-weight: 700;
+    font-size: 1.25rem;
+    /* Slightly reduced for better fit */
+    font-family: var(--font-serif);
+    margin-bottom: 30px;
+    position: relative;
+    word-break: keep-all;
+    /* Prevent single character breaks */
+    line-height: 1.4;
+}
+
+.promise-card .card-body {
+    padding: 0;
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #999;
+    word-break: keep-all;
+}
+
+/* --- 5. Social (100vh) --- */
+.section-social {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #080808;
+    overflow: hidden;
+}
+
+.social-content {
+    width: 100%;
+    max-width: 1400px;
+    text-align: center;
+    padding-top: 60px;
+}
+
+.section-social .section-header.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.shorts-main-header {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.section-social h2 {
+    font-size: 3rem;
+    position: relative;
+    z-index: 2;
+    letter-spacing: 0.05em;
+    color: #fff;
+    margin-bottom: 0;
+}
+
+.shorts-floating-logo {
+    position: absolute;
+    top: -48px;
+    /* Lowered even more to sit on the text */
+    transform: translateX(-50%);
+    /* Centered over the '?? character */
+    height: 85px;
+    /* Increased size significantly */
+    width: auto;
+    z-index: 1;
+    opacity: 1;
+    /* Maximum brightness */
+    /* transform: rotate(15deg); */
+    filter: drop-shadow(0 0 15px rgba(255, 0, 0, 0.4)) brightness(1.1);
+    pointer-events: none;
+}
+
+.section-desc {
+    font-size: 1.2rem;
+    color: #888;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    letter-spacing: 0.05em;
+}
+
+
+
+.sub-title {
+    color: var(--accent);
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.youtube-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 0 4%;
+    max-width: 1200px;
+    margin: 0 auto 30px auto;
+    height: 55vh;
+}
+
+.youtube-item {
+    position: relative;
+    /* Added to contain absolute iframe */
+    height: 100%;
+    /* Fill the grid height */
+    overflow: hidden;
+    background: #111;
+    border-radius: 4px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.youtube-item iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.video-thumb {
+    width: 100%;
+    height: 100%;
+}
+
+.video-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6);
+    transition: all 0.4s ease;
+}
+
+.youtube-item:hover .video-thumb img {
+    filter: brightness(0.9) scale(1.05);
+}
+
+.youtube-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #151515;
+    color: #444;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.youtube-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+}
+
+.youtube-item.playing .youtube-overlay {
+    display: none;
+}
+
+.youtube-hover {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-icon {
+    width: 80px;
+    height: 80px;
+    color: #fff;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
+}
+
+.youtube-item:hover .play-icon {
+    opacity: 1;
+    transform: scale(1.1);
+    color: #ff0000;
+}
+
+.youtube-item.disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.social-footer {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.btn-premium.youtube {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 35px;
+    background: #ff0000;
+    /* Red background by default */
+    color: #fff;
+    /* White text */
+    text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border-radius: 50px;
+    /* Increased border-radius */
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-shadow: 0 10px 30px rgba(255, 0, 0, 0.2);
+}
+
+.btn-premium.youtube .btn-icon {
+    width: 20px;
+    height: 20px;
+    color: #fff;
+    /* White icon on red button */
+}
+
+.btn-premium.youtube:hover {
+    transform: translateY(-5px);
+    background: #fff;
+    /* Turns white on hover */
+    color: #ff0000;
+    /* Text turns red */
+    box-shadow: 0 15px 40px rgba(255, 255, 255, 0.2);
+}
+
+.btn-premium.youtube:hover .btn-icon {
+    color: #ff0000;
+    transform: scale(1.1);
+}
+
+.youtube-item:hover .youtube-hover {
+    opacity: 1;
+}
+
+.youtube-hover .icon {
+    width: 60px;
+    height: 60px;
+    color: #fff;
+    /* Main icon white */
+    transition: color 0.3s ease;
+}
+
+.youtube-item:hover .youtube-hover .icon {
+    color: #ff0000;
+    /* YouTube Red on hover */
+}
+
+/* --- 6. Location Section (Premium Split Layout) --- */
+.section-location {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-main);
+    overflow: hidden;
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.location-split-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+/* Left Side: Map Area */
+.location-map-side {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    background: #000;
+    padding-left: calc(280px + 5%);
+    /* Clear sidebar offset */
+    padding-right: 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-frame {
+    width: 100%;
+    height: 55vh;
+    /* Reduced height for landscape framed look */
+    position: relative;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(140, 123, 108, 0.2);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+}
+
+.map-frame iframe {
+    width: 100%;
+    height: 100%;
+    /* Removed filter for natural map colors as per user request */
+    opacity: 1;
+    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.location-map-side:hover .map-frame iframe {
+    transform: scale(1.02);
+}
+
+/* Right Side: Info Area */
+.location-info-side {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    padding: 0 10% 0 5%;
+    background: linear-gradient(135deg, #0d0e10 0%, #0a0b0d 100%);
+    border-left: 1px solid rgba(255, 255, 255, 0.02);
+    position: relative;
+}
+
+.info-content {
+    width: 100%;
+    max-width: 520px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Compact Header */
+.section-header-compact {
+    margin-bottom: 40px;
+    /* Reduced from 60px */
+}
+
+.section-header-compact .sub-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.section-header-compact h2 {
+    font-size: 2.8rem;
+    /* Reduced from 3.5rem */
+    color: #fff;
+    margin: 0;
+    font-family: var(--font-serif);
+    font-weight: 700;
+}
+
+/* Details */
+.location-details {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    /* Reduced from 45px */
+}
+
+.detail-item label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    margin-bottom: 10px;
+    /* Reduced from 15px */
+    opacity: 0.8;
+    text-transform: uppercase;
+}
+
+.detail-item p {
+    margin: 0;
+}
+
+.detail-item .text-serif {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    /* Slightly reduced */
+    color: var(--text-main);
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+.detail-item .text-sub {
+    font-size: 0.9rem;
+    /* Slightly reduced */
+    color: #666;
+    margin-top: 6px;
+    /* Reduced from 10px */
+    letter-spacing: -0.01em;
+}
+
+/* Actions */
+.location-actions {
+    margin-top: 50px;
+    /* Reduced from 70px */
+}
+
+.btn-location-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 45px;
+    background: transparent;
+    border: 1px solid rgba(140, 123, 108, 0.3);
+    color: #fff;
+    font-size: 0.95rem;
+    letter-spacing: 0.1em;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-location-primary span {
+    position: relative;
+    z-index: 2;
+}
+
+.btn-location-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+    z-index: 1;
+}
+
+.btn-location-primary:hover {
+    color: #000;
+    border-color: var(--accent);
+}
+
+.btn-location-primary:hover::before {
+    left: 0;
+}
+
+.btn-location-primary svg {
+    position: relative;
+    z-index: 2;
+    transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.btn-location-primary:hover svg {
+    transform: translateX(8px);
+}
+
+/* Update Footer Responsive Margin */
+.footer-container {
+    max-width: 1400px;
+    width: 100%;
+    margin-left: 280px;
+    /* sidebar width offset */
+    padding: 0 5%;
+}
+
+/* --- 7. Footer Section --- */
+.footer {
+    background: #000;
+    padding: 100px 0 60px;
+    border-top: 1px solid #111;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+.footer-container {
+    max-width: 1400px;
+    width: 100%;
+    margin-left: 280px;
+    /* sidebar width offset */
+    padding: 0 5%;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 80px;
+    gap: 60px;
+}
+
+.footer-brand {
+    flex: 0 0 350px;
+}
+
+.footer-logo {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 10px;
+    font-family: var(--font-serif);
+}
+
+.footer-tagline {
+    font-size: 0.9rem;
+    color: #555;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    flex: 1;
+}
+
+.col-title {
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.col-list {
+    list-style: none;
+    padding: 0;
+}
+
+.col-list li {
+    font-size: 0.95rem;
+    color: #888;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.col-list li strong {
+    color: #555;
+    margin-right: 8px;
+    font-weight: 500;
+}
+
+.col-text {
+    font-size: 0.95rem;
+    color: #888;
+    line-height: 1.6;
+}
+
+.col-text.sub {
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 4px;
+}
+
+.footer-bottom {
+    padding-top: 40px;
+    border-top: 1px solid #111;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 30px;
+}
+
+.footer-legal a {
+    font-size: 0.85rem;
+    color: #555;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-legal a:hover {
+    color: #fff;
+}
+
+.footer-copyright {
+    font-size: 0.85rem;
+    color: #333;
+}
+
+
