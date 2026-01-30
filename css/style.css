@@ -253,7 +253,7 @@ section {
 }
 
 /* Hero video wrapper: always fill full viewport width */
-.section-hero > .video-background {
+.section-hero>.video-background {
     position: absolute;
     top: 0;
     left: 0;
@@ -636,6 +636,7 @@ section {
     gap: 35px;
     /* 충분한 패딩으로 호버 시의 transform(scale, translateY) 및 box-shadow 짤림 방지 */
     padding: 40px 60px 40px 40px;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .case-card {
@@ -646,13 +647,36 @@ section {
     padding: 0;
     color: #1a1a1a;
     border-radius: 12px;
-    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.4s ease, transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
     display: flex;
     flex-direction: column;
     overflow: hidden;
     position: relative;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
     border: 1px solid rgba(0, 0, 0, 0.03);
+    opacity: 1;
+}
+
+/* 카드 필터링 애니메이션 */
+.case-card.hiding {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+}
+
+.case-card.showing {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
 .case-card::after {
@@ -1599,5 +1623,3 @@ section {
     font-size: 0.85rem;
     color: #333;
 }
-
-

@@ -84,15 +84,36 @@ const updateCarousel = () => {
 
 const filterCards = (category) => {
     currentIndex = 0;
-    
+
+    // 먼저 모든 카드에 hiding 클래스 추가 (페이드 아웃)
     cards.forEach(card => {
-        card.style.display = (category === 'all' || card.dataset.category === category) 
-            ? 'flex' 
-            : 'none';
+        card.classList.add('hiding');
+        card.classList.remove('showing');
     });
 
-    filteredCards = Array.from(cards).filter(card => card.style.display !== 'none');
-    updateCarousel();
+    // 애니메이션 후 display 변경
+    setTimeout(() => {
+        cards.forEach(card => {
+            const shouldShow = category === 'all' || card.dataset.category === category;
+            card.style.display = shouldShow ? 'flex' : 'none';
+
+            if (shouldShow) {
+                // hiding 클래스 제거하고 showing 클래스 추가
+                card.classList.remove('hiding');
+                card.classList.add('showing');
+            }
+        });
+
+        filteredCards = Array.from(cards).filter(card => card.style.display !== 'none');
+        updateCarousel();
+
+        // showing 애니메이션 완료 후 클래스 제거
+        setTimeout(() => {
+            cards.forEach(card => {
+                card.classList.remove('showing');
+            });
+        }, 500);
+    }, 300); // hiding 애니메이션 시간
 };
 
 filterBtns.forEach(btn => {
@@ -135,7 +156,36 @@ window.addEventListener('resize', () => {
 });
 
 // ====================================
-// 6. Scroll to Hero on Page Load
+// 6. Case Selector Category Click Handler
+// ====================================
+const caseSelectorItems = document.querySelectorAll('.split-item');
+
+caseSelectorItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const category = item.dataset.category;
+
+        // 승소사례 섹션으로 스크롤
+        const successSection = document.querySelector('#success-stories');
+        if (successSection) {
+            successSection.scrollIntoView({ behavior: 'smooth' });
+
+            // 약간의 딜레이 후 필터 적용
+            setTimeout(() => {
+                // 해당 카테고리 필터 버튼 찾기 및 클릭
+                const targetFilterBtn = Array.from(filterBtns).find(btn => btn.dataset.filter === category);
+                if (targetFilterBtn) {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    targetFilterBtn.classList.add('active');
+                    filterCards(category);
+                }
+            }, 500);
+        }
+    });
+});
+
+// ====================================
+// 7. Scroll to Hero on Page Load
 // ====================================
 document.addEventListener('DOMContentLoaded', () => {
     const heroSection = document.querySelector('#hero');
