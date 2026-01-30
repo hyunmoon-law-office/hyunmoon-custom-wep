@@ -1301,201 +1301,146 @@ section {
     /* YouTube Red on hover */
 }
 
-/* --- 6. Location Section (Premium Split Layout) --- */
+/* --- 6. Location Section (Redesigned) --- */
 .section-location {
     position: relative;
     width: 100%;
     height: 100vh;
-    background: var(--bg-main);
+    padding: 5% 5%;
     overflow: hidden;
-    border-top: 1px solid rgba(255, 255, 255, 0.03);
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-}
-
-.location-split-wrapper {
-    display: flex;
-    width: 100%;
-    height: 100%;
-}
-
-/* Left Side: Map Area */
-.location-map-side {
-    width: 50%;
-    height: 100%;
-    position: relative;
-    background: #000;
-    padding-left: calc(280px + 5%);
-    /* Clear sidebar offset */
-    padding-right: 5%;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: var(--bg-main);
 }
 
-.map-frame {
-    width: 100%;
-    height: 55vh;
-    /* Reduced height for landscape framed look */
-    position: relative;
-    border-radius: 24px;
-    overflow: hidden;
-    border: 1px solid rgba(140, 123, 108, 0.2);
-    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
-}
-
-.map-frame iframe {
-    width: 100%;
-    height: 100%;
-    /* Removed filter for natural map colors as per user request */
-    opacity: 1;
-    transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-.location-map-side:hover .map-frame iframe {
-    transform: scale(1.02);
-}
-
-/* Right Side: Info Area */
-.location-info-side {
-    width: 50%;
-    display: flex;
-    align-items: center;
-    padding: 0 10% 0 5%;
-    background: linear-gradient(135deg, #0d0e10 0%, #0a0b0d 100%);
-    border-left: 1px solid rgba(255, 255, 255, 0.02);
-    position: relative;
-}
-
-.info-content {
-    width: 100%;
-    max-width: 520px;
-    position: relative;
-    z-index: 2;
-}
-
-/* Compact Header */
-.section-header-compact {
-    margin-bottom: 40px;
-    /* Reduced from 60px */
-}
-
-.section-header-compact .sub-label {
-    display: block;
-    font-size: 0.8rem;
-    color: var(--accent);
-    letter-spacing: 0.3em;
-    font-weight: 700;
-    margin-bottom: 12px;
-    text-transform: uppercase;
-}
-
-.section-header-compact h2 {
-    font-size: 2.8rem;
-    /* Reduced from 3.5rem */
-    color: #fff;
-    margin: 0;
-    font-family: var(--font-serif);
-    font-weight: 700;
-}
-
-/* Details */
-.location-details {
+.location-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 30px;
-    /* Reduced from 45px */
-}
-
-.detail-item label {
-    display: block;
-    font-size: 0.75rem;
-    color: var(--accent);
-    letter-spacing: 0.2em;
-    font-weight: 700;
-    margin-bottom: 10px;
-    /* Reduced from 15px */
-    opacity: 0.8;
-    text-transform: uppercase;
-}
-
-.detail-item p {
-    margin: 0;
-}
-
-.detail-item .text-serif {
-    font-family: var(--font-serif);
-    font-size: 1.25rem;
-    /* Slightly reduced */
-    color: var(--text-main);
-    line-height: 1.4;
-    font-weight: 400;
-}
-
-.detail-item .text-sub {
-    font-size: 0.9rem;
-    /* Slightly reduced */
-    color: #666;
-    margin-top: 6px;
-    /* Reduced from 10px */
-    letter-spacing: -0.01em;
-}
-
-/* Actions */
-.location-actions {
-    margin-top: 50px;
-    /* Reduced from 70px */
-}
-
-.btn-location-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 15px;
-    padding: 22px 45px;
-    background: transparent;
-    border: 1px solid rgba(140, 123, 108, 0.3);
-    color: #fff;
-    font-size: 0.95rem;
-    letter-spacing: 0.1em;
-    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    height: 80vh;
+    background: #0a0b0d;
+    border: 1px solid rgba(140, 123, 108, 0.2);
+    border-radius: 4px;
     overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
 }
 
-.btn-location-primary span {
+/* Map Area (Top 60%) */
+.location-map-area {
+    width: 100%;
+    flex: 1;
     position: relative;
-    z-index: 2;
+    border-bottom: 1px solid rgba(140, 123, 108, 0.15);
 }
 
-.btn-location-primary::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
+.location-map-area iframe {
     width: 100%;
     height: 100%;
-    background: var(--accent);
-    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
-    z-index: 1;
+    display: block;
+    filter: grayscale(100%) contrast(1.1) brightness(0.9);
+    opacity: 0.9;
+    transition: all 0.5s ease;
 }
 
-.btn-location-primary:hover {
-    color: #000;
-    border-color: var(--accent);
+.location-map-area:hover iframe {
+    filter: grayscale(0%);
+    opacity: 1;
 }
 
-.btn-location-primary:hover::before {
-    left: 0;
-}
-
-.btn-location-primary svg {
+/* Info Area (Bottom 40%) */
+.location-info-area {
+    width: 100%;
+    height: auto;
+    min-height: 350px;
+    background: #0a0b0d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8vw;
+    padding: 40px 5%;
     position: relative;
-    z-index: 2;
-    transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
-.btn-location-primary:hover svg {
-    transform: translateX(8px);
+/* Decorative vertical line between blocks */
+.location-info-area::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.info-block {
+    width: 100%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+    padding-top: 20px;
+}
+
+.block-title {
+    font-family: var(--font-serif);
+    font-size: 1.8rem;
+    color: #fff;
+    margin-bottom: 35px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    position: relative;
+    display: inline-block;
+}
+
+.block-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 40px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.block-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+    align-items: baseline;
+}
+
+.info-key {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    text-align: left;
+}
+
+.info-val {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    color: #dedede;
+    line-height: 1.6;
+    margin: 0;
+    font-weight: 300;
+}
+
+.info-val .sub {
+    display: block;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 4px;
 }
 
 /* Update Footer Responsive Margin */
@@ -1535,12 +1480,397 @@ section {
     flex: 0 0 350px;
 }
 
+/* Mobile Responsive */
+@media screen and (max-width: 900px) {
+    .section-location {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .location-wrapper {
+        height: auto;
+    }
+
+    .location-map-area {
+        height: 50vh;
+    }
+
+    .location-info-area {
+        height: auto;
+        padding: 60px 20px;
+        flex-direction: column;
+        gap: 60px;
+    }
+
+    .location-info-area::before {
+        display: none;
+    }
+
+    .info-block {
+        max-width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    .info-row {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 8px;
+        justify-items: center;
+    }
+
+    .info-key {
+        text-align: center;
+        font-size: 0.8rem;
+    }
+
+    .info-val {
+        font-size: 1rem;
+    }
+
+    .block-title {
+        font-size: 1.5rem;
+    }
+}
+
+
+/* --- 5. Practice Guide Section (Tabbed & Dark Theme) --- */
+/* --- 5. Practice Guide Section (Tabbed & Dark Theme) --- */
+.section-practice-guide {
+    background: url('../assets/images/bg_texture.jpg') no-repeat center center/cover;
+    /* Dark Theme with Image */
+    color: #fff;
+    padding: 0;
+    height: 100vh;
+    min-height: 800px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    /* Ensure content is above overlay */
+    border-bottom: 1px solid rgba(140, 123, 108, 0.1);
+}
+
+.section-practice-guide::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(13, 14, 16, 0.9);
+    /* Heavy dark overlay */
+    z-index: -1;
+}
+
+.guide-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+/* Compact Message */
+.guide-intro-message.compact {
+    text-align: center;
+    margin-bottom: 60px;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.guide-intro-message.compact .message-title {
+    font-size: 2.2rem;
+    color: #fff;
+    /* White Text */
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.guide-intro-message.compact .message-sub {
+    font-size: 1.1rem;
+    color: #aaa;
+    /* Soft Grey */
+    font-weight: 300;
+}
+
+/* Tabs Navigation */
+.practice-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 0 auto 60px;
+    /* Center container with bottom margin */
+    width: fit-content;
+    /* Shrink width to content */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 0;
+}
+
+.practice-tab {
+    background: none;
+    border: none;
+    padding: 0 20px 20px;
+    cursor: pointer;
+    position: relative;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+.practice-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.practice-tab.active {
+    opacity: 1;
+}
+
+.practice-tab.active::after {
+    transform: scaleX(1);
+}
+
+.practice-tab .tab-en {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--accent);
+    margin-bottom: 5px;
+    letter-spacing: 0.1em;
+    font-family: var(--font-serif);
+}
+
+.practice-tab .tab-ko {
+    display: block;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #fff;
+    /* White Text */
+    font-family: var(--font-serif);
+}
+
+/* Tab Content Panels */
+.practice-content-area {
+    width: 100%;
+    position: relative;
+    min-height: 300px;
+    /* Fixed height to prevent jump */
+}
+
+.practice-panel {
+    display: none;
+    width: 100%;
+    animation: fadeIn 0.5s ease;
+}
+
+.practice-panel.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Detailed Grid */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* 2x2 Layout */
+    gap: 30px;
+    max-width: 1000px;
+    /* Prevent cards from getting too wide */
+    margin: 0 auto;
+    /* Center the grid */
+}
+
+.detail-card {
+    background: rgba(255, 255, 255, 0.03);
+    /* Dark Card BG */
+    padding: 40px 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    /* Subtle Border */
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.detail-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border-color: var(--accent);
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.detail-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    color: #fff;
+    /* White */
+    font-weight: 600;
+    position: relative;
+    display: inline-block;
+}
+
+.detail-card h3::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 20px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.detail-card p {
+    font-size: 0.95rem;
+    color: #ccc;
+    /* Light Grey */
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+/* --- Location Section (Dark Theme Default) --- */
+/* Removing light theme overrides. 
+   Base location styles in this file (lines ~1300) are already dark.
+   Ensuring it matches the flow. */
+#location {
+    background: url('../assets/images/bg_texture.jpg') no-repeat center center/cover;
+    position: relative;
+    z-index: 1;
+    border-bottom: 1px solid rgba(140, 123, 108, 0.1);
+}
+
+#location::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(13, 14, 16, 0.9);
+    /* Heavy dark overlay */
+    z-index: -1;
+}
+
+#location .info-container {
+    background: transparent;
+}
+
+#location .info-block {
+    color: #fff;
+    border-right: none;
+}
+
+#location .info-block:last-child {
+    border-right: none;
+}
+
+#location .info-label {
+    color: var(--accent);
+    /* Keep accent */
+}
+
+#location .info-value,
+#location .info-address {
+    color: #fff;
+}
+
+#location .info-sub {
+    color: #888;
+}
+
+#location .transport-item .line {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive */
+@media screen and (max-width: 1024px) {
+    .detail-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .section-practice-guide {
+        height: auto;
+        padding: 80px 0;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-tabs {
+        gap: 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .practice-tab .tab-ko {
+        font-size: 1.1rem;
+    }
+
+    .guide-grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .guide-grid::after,
+    .guide-grid::before {
+        display: none;
+    }
+
+    .guide-column {
+        padding: 0 20px;
+        text-align: center;
+    }
+
+    .col-header {
+        border-bottom: 1px solid var(--accent);
+        display: inline-block;
+        width: auto;
+        min-width: 200px;
+    }
+
+    .col-list li {
+        text-align: center;
+        padding-left: 0;
+    }
+
+    .col-list li::before {
+        display: none;
+    }
+}
+
+
 .footer-logo {
     font-size: 2.2rem;
     font-weight: 700;
     color: #fff;
     margin-bottom: 10px;
     font-family: var(--font-serif);
+}
+
+.footer-logo-img {
+    width: auto;
+    height: 80px;
+    margin-bottom: 10px;
+    opacity: 0.9;
 }
 
 .footer-tagline {

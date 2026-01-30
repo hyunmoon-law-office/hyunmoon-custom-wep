@@ -26,6 +26,57 @@ if (menuTrigger && sidebar) {
 }
 
 // ====================================
+//* --- Practice Guide Tab Logic --- */
+const practiceTabs = document.querySelectorAll('.practice-tab');
+const practicePanels = document.querySelectorAll('.practice-panel');
+
+if (practiceTabs.length > 0) {
+    practiceTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            // Remove active class from all tabs
+            practiceTabs.forEach(t => t.classList.remove('active'));
+            // Add active class to clicked tab
+            tab.classList.add('active');
+
+            // specific target
+            const target = tab.dataset.target;
+
+            // Switch panels
+            practicePanels.forEach(panel => {
+                panel.classList.remove('active');
+                if (panel.id === `panel-${target}`) {
+                    panel.classList.add('active');
+                }
+            });
+        });
+    });
+}
+
+/* --- Case Selector Logic (Link to Practice Guide) --- */
+const caseSelectorItems = document.querySelectorAll('.split-item');
+
+caseSelectorItems.forEach(item => {
+    item.addEventListener('click', (e) => {
+        e.preventDefault();
+
+        const category = item.dataset.category; // divorce, criminal, civil
+        const targetSection = document.querySelector('#practice-guide');
+
+        if (targetSection) {
+            // Scroll to the section
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+
+            // Activate the corresponding tab
+            if (category) {
+                // Find tab with this target
+                const targetTab = document.querySelector(`.practice-tab[data-target="${category}"]`);
+                if (targetTab) {
+                    targetTab.click();
+                }
+            }
+        }
+    });
+});
 // 2. Navigation Links - Smooth Scroll to Sections
 // ====================================
 menuLinks.forEach(link => {
@@ -158,31 +209,8 @@ window.addEventListener('resize', () => {
 // ====================================
 // 6. Case Selector Category Click Handler
 // ====================================
-const caseSelectorItems = document.querySelectorAll('.split-item');
+// (Removed as per request to decouple Practice Areas from Success Cases)
 
-caseSelectorItems.forEach(item => {
-    item.addEventListener('click', (e) => {
-        e.preventDefault();
-        const category = item.dataset.category;
-
-        // 승소사례 섹션으로 스크롤
-        const successSection = document.querySelector('#success-stories');
-        if (successSection) {
-            successSection.scrollIntoView({ behavior: 'smooth' });
-
-            // 약간의 딜레이 후 필터 적용
-            setTimeout(() => {
-                // 해당 카테고리 필터 버튼 찾기 및 클릭
-                const targetFilterBtn = Array.from(filterBtns).find(btn => btn.dataset.filter === category);
-                if (targetFilterBtn) {
-                    filterBtns.forEach(b => b.classList.remove('active'));
-                    targetFilterBtn.classList.add('active');
-                    filterCards(category);
-                }
-            }, 500);
-        }
-    });
-});
 
 // ====================================
 // 7. Scroll to Hero on Page Load
