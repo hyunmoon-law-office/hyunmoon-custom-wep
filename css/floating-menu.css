@@ -124,6 +124,8 @@
     }
 
     .float-label {
-        display: none;
+        display: block;
+        font-size: 0.55rem;
+        margin-top: 2px;
     }
 }

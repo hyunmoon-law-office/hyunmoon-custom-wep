@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>법률사무소 현문 - 업무 분야</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400;500;600;700&family=Pretendard:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/floating-menu.css">
+    <link rel="stylesheet" href="css/practice-areas.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="sub-page">
+
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+
+    <main>
+        <!-- 1. Page Hero -->
+        <section class="page-hero">
+            <div class="page-hero-bg"></div>
+            <div class="page-hero-content container">
+                <h2 class="page-title">업무 분야</h2>
+                <p class="page-subtitle">PRACTICE AREAS</p>
+            </div>
+        </section>
+
+        <!-- 2. Navigation Grid (Quick Links) -->
+        <section class="practice-list-section">
+            <div class="container">
+                <div class="intro-text-box">
+                    <p class="intro-desc">
+                        법률사무소 현문은 이혼, 형사, 민사 등 각 분야의 전문적인 법률 서비스를 제공합니다.<br>
+                        아래 분야를 선택하시면 상세 내용을 확인하실 수 있습니다.
+                    </p>
+                </div>
+
+                <div class="practice-grid">
+                    <div class="practice-card" data-tab-link="divorce">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-scale-unbalanced-flip"></i>
+                        </div>
+                        <h3 class="card-title">이혼 · 가사</h3>
+                        <p class="card-desc">
+                            재산분할, 위자료, 양육권 등 복잡한 가정 내 분쟁을<br>
+                            따뜻하고 단호하게 해결합니다.
+                        </p>
+                        <span class="card-link">자세히 보기 <i class="fa-solid fa-arrow-down"></i></span>
+                    </div>
+
+                    <div class="practice-card" data-tab-link="criminal">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-gavel"></i>
+                        </div>
+                        <h3 class="card-title">형사 · 성범죄</h3>
+                        <p class="card-desc">
+                            성범죄, 경제범죄 등 초기 대응이 중요한<br>
+                            형사 사건에서 밀착 방어합니다.
+                        </p>
+                        <span class="card-link">자세히 보기 <i class="fa-solid fa-arrow-down"></i></span>
+                    </div>
+
+                    <div class="practice-card" data-tab-link="civil">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                        <h3 class="card-title">민사 · 부동산</h3>
+                        <p class="card-desc">
+                            부동산, 손해배상 등 개인과 기업의<br>
+                            법적 분쟁에서 실익을 극대화합니다.
+                        </p>
+                        <span class="card-link">자세히 보기 <i class="fa-solid fa-arrow-down"></i></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Dynamic Tab Section -->
+        <section id="detail-section" class="practice-tab-section">
+            <div class="container detail-container tab-layout">
+
+                <!-- Left Sidebar -->
+                <aside class="detail-sidebar">
+                    <h3 class="sidebar-title">Categories</h3>
+                    <ul class="sidebar-nav" id="practiceTabs">
+                        <li class="sidebar-item active" data-tab="divorce">
+                            <a href="#divorce">이혼 · 가사</a>
+                        </li>
+                        <li class="sidebar-item" data-tab="criminal">
+                            <a href="#criminal">형사 · 성범죄</a>
+                        </li>
+                        <li class="sidebar-item" data-tab="civil">
+                            <a href="#civil">민사 · 부동산</a>
+                        </li>
+                    </ul>
+                </aside>
+
+                <!-- Right Content Area (Dynamic Template) -->
+                <div class="detail-content" id="practice-content-area">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+        </section>
+
+        <div style="height: 100px;"></div>
+
+    </main>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Floating Menu Placeholder -->
+    <div id="floating-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/ui-components.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/practice-data.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.sidebar-item');
+            const topCards = document.querySelectorAll('.practice-card[data-tab-link]');
+            const contentArea = document.getElementById('practice-content-area');
+            const detailSection = document.getElementById('detail-section');
+
+            /**
+             * Function to render content
+             */
+            function renderContent(key) {
+                const data = PRACTICE_DATA[key];
+                if (!data) return;
+
+                // Build HTML string
+                let servicesHtml = '';
+                data.services.forEach(service => {
+                    servicesHtml += `
+                        <div class="step-item">
+                            <span class="step-num">${service.num}</span>
+                            <h4 class="step-title">${service.title}</h4>
+                            <p class="step-desc">${service.desc}</p>
+                        </div>
+                    `;
+                });
+
+                const html = `
+                    <article class="tab-content active animated fadeIn">
+                        <div class="detail-header">
+                            <span class="detail-en-title">${data.enTitle}</span>
+                            <h2 class="detail-ko-title">${data.koTitle}</h2>
+                        </div>
+                        <div class="summary-box">
+                            <p class="summary-text">${data.summary}</p>
+                        </div>
+                        <div class="legal-basis">
+                            <h4 class="legal-title">${data.legalBasis.title}</h4>
+                            <p class="legal-text">${data.legalBasis.content}</p>
+                        </div>
+                        <div class="content-section">
+                            <div class="section-label">주요 업무</div>
+                            <div class="step-grid">
+                                ${servicesHtml}
+                            </div>
+                        </div>
+                    </article>
+                `;
+
+                contentArea.innerHTML = html;
+
+                // Sync Sidebar Active State
+                tabs.forEach(t => {
+                    t.classList.remove('active');
+                    if (t.getAttribute('data-tab') === key) {
+                        t.classList.add('active');
+                    }
+                });
+            }
+
+            // Sidebar Events
+            tabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const key = tab.getAttribute('data-tab');
+                    renderContent(key);
+                });
+            });
+
+            // Top Card Events
+            topCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const key = card.getAttribute('data-tab-link');
+                    renderContent(key);
+                    detailSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+
+            // Initial Load or Hash Load
+            const hash = window.location.hash.replace('#', '');
+            const initialKey = (hash && PRACTICE_DATA[hash]) ? hash : 'divorce';
+            renderContent(initialKey);
+
+            if (hash && PRACTICE_DATA[hash]) {
+                setTimeout(() => {
+                    detailSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
+        });
+    </script>
+</body>
+
+</html>
