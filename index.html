@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="snap-page">
 
 <head>
     <meta charset="UTF-8">
@@ -93,67 +93,11 @@
 
 <body>
 
-    <!-- Top Edge Actions (Right Side only as per photo) -->
-    <div class="top-menu-trigger">
-        <button class="menu-trigger" aria-label="메뉴 열기">
-            <span></span><span></span><span></span>
-        </button>
-    </div>
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
 
-    <!-- Fixed Sidebar Navigation (Left Side) -->
-    <nav class="sidebar-nav">
-        <div class="sidebar-logo">
-            <a href="#hero">
-                <img src="assets/images/hyunmoon_logo_w.png" alt="법률사무소 현문" class="sidebar-logo-img" width="200"
-                    height="80">
-            </a>
-        </div>
-
-        <ul class="side-menu">
-            <li class="active"><a href="#hero">메인</a></li>
-            <li><a href="#case-selector">업무분야</a></li>
-            <li><a href="#practice-guide">전문분야 안내</a></li>
-            <li><a href="#representative">대표변호사</a></li>
-            <li><a href="#success-stories">승소사례</a></li>
-            <li><a href="#social">유튜브</a></li>
-            <li><a href="#location">오시는길</a></li>
-        </ul>
-    </nav>
-
-    <!-- Fixed Floating Action Menu (Right Side) -->
-    <div class="floating-action-menu">
-        <a href="tel:031-492-0518" class="float-item" aria-label="대표전화">
-            <svg class="float-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-                </path>
-            </svg>
-            <span class="float-label">대표전화</span>
-        </a>
-        <a href="http://pf.kakao.com/_zxoaDxj" target="_blank" class="float-item" aria-label="카카오톡 상담">
-            <svg class="float-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            <span class="float-label">카카오톡</span>
-        </a>
-        <a href="https://map.naver.com/p/entry/place/1902383313?placePath=/ticket?entry=plt&fromPanelNum=1&additionalHeight=76&timestamp=202601301257&locale=ko&svcName=map_pcv5&searchType=place&lng=126.7942664&lat=37.3296386&c=15.00,0,0,0,dh"
-            target="_blank" class="float-item" aria-label="예약하기">
-            <svg class="float-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                <line x1="16" y1="2" x2="16" y2="6"></line>
-                <line x1="8" y1="2" x2="8" y2="6"></line>
-                <line x1="3" y1="10" x2="21" y2="10"></line>
-            </svg>
-            <span class="float-label">예약하기</span>
-        </a>
-        <a href="#location" class="float-item" aria-label="오시는길">
-            <svg class="float-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <span class="float-label">오시는길</span>
-        </a>
-    </div>
+    <!-- Floating Menu Placeholder -->
+    <div id="floating-placeholder"></div>
 
     <main>
         <!-- 1. Hero Section (No Text Overlay, Video Only) -->
@@ -202,7 +146,6 @@
                 <!-- Shortened Message -->
                 <div class="guide-intro-message compact">
                     <h2 class="message-title serif">"처음부터 끝까지, 변호사가 직접 함께합니다."</h2>
-                    <p class="message-sub">1,000건 이상의 승소 경험, 현문이 의뢰인의 든든한 파트너가 되겠습니다.</p>
                 </div>
 
                 <!-- Tabs Navigation -->
@@ -289,6 +232,17 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Learn More Link -->
+                <div class="guide-footer">
+                    <a href="practice-areas.html" class="btn-view-more">
+                        <span>업무분야 자세히 알아보기</span>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -305,7 +259,7 @@
                             <h2 class="rep-name">임동은</h2>
                         </div>
                         <div class="rep-content">
-                            <p class="rep-lead">처음부터 끝까지<br>의뢰인과 함께합니다,</p>
+                            <p class="rep-lead">잘 싸우는 변호사는 많습니다<br>잘 이기도록 설계하는 변호사는 다릅니다</p>
                             <div class="rep-badges">
                                 <div class="badge-item">
                                     <p>대한민국 10대 로펌 지점장 경력</p>
@@ -314,7 +268,7 @@
                                     <p>이혼·형사 전문 자격 변호사</p>
                                 </div>
                                 <div class="badge-item">
-                                    <p>1000건 이상의 승소기록 보유</p>
+                                    <p>성공 사례로 검증된 실무 노하우</p>
                                 </div>
                             </div>
                         </div>
@@ -335,9 +289,8 @@
                                 1,000건 이상의 승소 사례가 증명하는<br>
                                 압도적인 실력과 진심 어린 조력을 경험해 보세요.
                             </p>
-                            <a href="https://blog.naver.com/PostList.naver?blogId=operating241&categoryNo=15"
-                                target="_blank" class="btn-view-more">
-                                <span>사례 칼럼 더보기</span>
+                            <a href="success-cases.html" class="btn-view-more">
+                                <span>승소 사례 더보기</span>
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                     stroke-width="1.5">
                                     <path d="M5 12h14M12 5l7 7-7 7"></path>
@@ -486,96 +439,14 @@
 
 
 
-        <!-- 6. Location Section (Map + 2 Cards Layout) -->
-        <section id="location" class="section-location">
-            <div class="location-container">
-                <div class="location-wrapper">
-                    <!-- Top: Map Area -->
-                    <div class="location-map-area">
-                        <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3169.245!2d126.791!3d37.332!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x357b5fb026402ecf%3A0xc3f6089e9f906e57!2z6rK96riwIOyViOyCsOyLnCDri6jsm5Dqtawg7JuQ67O466GcIDQ0!5e0!3m2!1sko!2skr!4v1710000000000"
-                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
-                    </div>
-
-                    <!-- Bottom: Info Area -->
-                    <div class="location-info-area">
-                        <div class="info-block">
-                            <h3 class="block-title">주소 및 연락처</h3>
-                            <div class="block-content">
-                                <div class="info-row">
-                                    <span class="info-key">ADDR</span>
-                                    <p class="info-val">경기도 안산시 단원구 원본로 44, 퍼스트타운 3층 <span class="sub">(안산원곡초등학교
-                                            근처)</span></p>
-                                </div>
-                                <div class="info-row">
-                                    <span class="info-key">TEL</span>
-                                    <p class="info-val">031. 492. 0518</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="info-block">
-                            <h3 class="block-title">운영시간</h3>
-                            <div class="block-content">
-                                <div class="info-row">
-                                    <span class="info-key">OPEN</span>
-                                    <p class="info-val">09:00 - 18:00 <span class="sub">(점심시간 12:00 - 13:00)</span></p>
-                                </div>
-                                <div class="info-row">
-                                    <span class="info-key">OFF</span>
-                                    <p class="info-val">토·일요일 및 공휴일</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. Footer Section -->
-        <footer class="footer">
-            <div class="footer-container">
-                <div class="footer-top">
-                    <div class="footer-brand">
-                        <img src="assets/images/hyunmoon_logo_w.png" alt="법률사무소 현문" class="footer-logo-img" width="200"
-                            height="80">
-                    </div>
-                    <div class="footer-grid">
-                        <div class="footer-col">
-                            <h4 class="col-title">CONTACT</h4>
-                            <ul class="col-list">
-                                <li><strong>P.</strong> 031. 492. 0518</li>
-                                <li><strong>E.</strong> hyunmoonlaw@naver.com</li>
-                                <li><strong>사업자등록번호</strong> 227-61-00682</li>
-                            </ul>
-                        </div>
-                        <div class="footer-col">
-                            <h4 class="col-title">OFFICE</h4>
-                            <p class="col-text">경기도 안산시 단원구 원본로 44, 퍼스트타운 3층</p>
-                            <p class="col-text sub">first town, 3F, 44 Wonbon-ro, Ansan-si</p>
-                        </div>
-                        <div class="footer-col">
-                            <h4 class="col-title">HOURS</h4>
-                            <p class="col-text">평일 09:00 - 18:00</p>
-                            <p class="col-text sub">토·일요 및 공휴일 휴무</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="footer-bottom">
-                    <div class="footer-legal">
-                    </div>
-                    <div class="footer-copyright">
-                        &copy; 2026 Law Office Hyunmoon. All rights reserved.
-                    </div>
-                </div>
-            </div>
-        </footer>
-    </main>
 
 
-    <script src="js/script.js"></script>
+        <!-- Footer Placeholder -->
+        <div id="footer-placeholder"></div>
+
+        <script src="js/ui-components.js"></script>
+        <script src="js/main.js"></script>
+        <script src="js/script.js"></script>
 </body>
 
 </html>

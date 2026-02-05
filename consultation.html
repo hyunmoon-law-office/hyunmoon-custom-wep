@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>법률사무소 현문 - 상담 예약</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@200;300;400;500;600;700&family=Pretendard:wght@100;200;300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/floating-menu.css">
+    <link rel="stylesheet" href="css/footer-enhanced.css">
+    <link rel="stylesheet" href="css/consultation.css?v=2">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="sub-page">
+
+    <!-- Header Placeholder -->
+    <div id="header-placeholder"></div>
+
+    <main>
+        <!-- 1. Page Hero -->
+        <section class="page-hero">
+            <div class="page-hero-bg"></div>
+            <div class="page-hero-content container">
+                <h2 class="page-title">상담 예약</h2>
+                <p class="page-subtitle">24H PREMIUM CONSULTATION</p>
+            </div>
+        </section>
+
+        <!-- 2. Intro Text Section -->
+        <section class="intro-section">
+            <div class="container">
+                <div class="intro-text-box">
+                    <h3 class="intro-title">24시간, 당신의 곁에 있습니다.</h3>
+                    <p class="intro-desc">
+                        법률 분쟁은 예고 없이 찾아옵니다.<br>
+                        현문은 365일 24시간, 의뢰인의 목소리에 귀 기울일 준비가 되어 있습니다.<br>
+                        가장 편안한 방법으로 문의해 주세요.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Contact Cards Section (Main) -->
+        <section class="contact-cards-section">
+            <div class="container">
+                <div class="contact-grid">
+                    <!-- Card 1: Phone -->
+                    <div class="contact-card phone-card">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <h3 class="card-title">전화 상담/예약</h3>
+                        <p class="card-desc">
+                            급한 사건, 골든타임을 놓치지 마세요.<br>
+                            당직 변호사가 직접 응대합니다.
+                        </p>
+                        <p class="contact-number">031-492-0518</p>
+                        <a href="tel:031-492-0518" class="btn-contact-action btn-phone">
+                            전화 걸기
+                        </a>
+                        <p class="card-note">* 365일 24시간 상담 가능</p>
+                    </div>
+
+                    <!-- Card 2: KakaoTalk -->
+                    <div class="contact-card kakao-card">
+                        <div class="card-icon">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h3 class="card-title">카카오톡 상담</h3>
+                        <p class="card-desc">
+                            부담 없이 채팅으로 문의하세요.<br>
+                            신속하고 정확하게 답변드립니다.
+                        </p>
+                        <div class="qr-placeholder">
+                            <!-- QR Code placeholer or Icon -->
+                            <i class="fa-solid fa-qrcode"></i>
+                        </div>
+                        <a href="http://pf.kakao.com/_zxoaDxj" target="_blank" class="btn-contact-action btn-kakao">
+                            채팅 상담하기
+                        </a>
+                        <p class="card-note">* 평일/주말 상시 가능</p>
+                    </div>
+
+                    <!-- Card 3: Naver Booking -->
+                    <div class="contact-card naver-card">
+                        <div class="card-icon">
+                            <i class="fa-regular fa-calendar-check"></i>
+                        </div>
+                        <h3 class="card-title">네이버 예약</h3>
+                        <p class="card-desc">
+                            원하는 시간에 방문 예약하세요.<br>
+                            네이버 ID로 간편하게 예약 가능합니다.
+                        </p>
+                        <div class="calendar-icon-box">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <a href="https://booking.naver.com/booking/6/bizes/1250736/items/6235406?area=pll&lang=ko&startDate=2026-01-30&theme=place"
+                            target="_blank" class="btn-contact-action btn-naver">
+                            네이버 예약 바로가기
+                        </a>
+                        <p class="card-note">* N Pay 적립 혜택</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Location Section -->
+        <section class="location-section" id="location">
+            <div class="container">
+                <div class="section-header">
+                    <h3 class="section-title">오시는 길</h3>
+                </div>
+                <!-- Reuse Map styling from main page or similar -->
+                <div class="map-wrapper">
+                    <!-- Google Maps Embed -->
+                    <iframe
+                        src="https://maps.google.com/maps?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%95%88%EC%82%B0%EC%8B%9C%20%EB%8B%A8%EC%9B%90%EA%B5%AC%20%EC%9B%90%EB%B3%B8%EB%A1%9C%2044&t=&z=17&ie=UTF8&iwloc=&output=embed"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <div class="location-info">
+                    <div class="info-item">
+                        <i class="fa-solid fa-location-arrow"></i>
+                        <div class="info-content">
+                            <h4>주소</h4>
+                            <p>경기도 안산시 단원구 원본로 44, 퍼스트타운 3층</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <i class="fa-solid fa-clock"></i>
+                        <div class="info-content">
+                            <h4>업무 시간 (방문 상담)</h4>
+                            <p>평일 09:00 - 18:00 (점심시간 12:00 - 13:00)</p>
+                            <p class="sub-text">* 비대면 상담은 24시간 가능합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Floating Menu Placeholder -->
+    <div id="floating-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/ui-components.js"></script>
+    <script src="js/script.js"></script>
+    <!-- <script src="js/consultation.js"></script> No specific JS needed yet -->
+</body>
+
+</html>

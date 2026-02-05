@@ -1,0 +1,352 @@
+/* Consultation Page Styles */
+
+:root {
+    --text-dark: #1a1a1a;
+    --text-gray: #4a4a4a;
+    --border-light: #e0e0e0;
+}
+
+/* 1. Page Hero Override (Fix Header Overlap) */
+.page-hero {
+    padding-top: 110px;
+    /* Push content down to clear fixed header */
+    padding-bottom: 40px;
+    background-color: var(--bg-main);
+    /* Ensure dark bg for hero text if hero is dark, BUT user wanted light theme? */
+    /* Wait, page-hero in style.css usually has a background image. 
+       If we want Premium Light, we might want a light hero or ensure text is visible.
+       The user complained about "intro text" overlapping. Let's push intro-section or page-hero.
+       The screenshot showed "상담 예약" overlapping. That is inside .page-hero.
+    */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 320px;
+    /* Ensure height */
+}
+
+/* 2. Intro Section */
+.intro-section {
+    padding: 60px 0 40px;
+    text-align: center;
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    /* subtle separation */
+}
+
+.intro-text-box {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.intro-title {
+    font-family: var(--font-serif);
+    font-size: 1.6rem;
+    /* Larger */
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: var(--text-dark);
+    /* Ensure dark color */
+    word-break: keep-all;
+}
+
+.intro-desc {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--text-gray);
+    /* Ensure dark gray */
+    word-break: keep-all;
+    font-weight: 500;
+    /* Thicker weight */
+}
+
+/* 3. Contact Cards Section */
+.contact-cards-section {
+    padding: 50px 0 80px;
+    background-color: #fcfcfc;
+    /* Slight off-white to distinguish from intro */
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-card {
+    background: #ffffff;
+    border: 1px solid #dcdcdc;
+    /* Darker border */
+    border-radius: 12px;
+    padding: 36px 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    /* Stronger shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.contact-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* Icons */
+.card-icon {
+    width: 80px;
+    height: 80px;
+    background-color: #f8f8f8;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    color: var(--text-dark);
+}
+
+.card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.card-desc {
+    font-size: 1rem;
+    color: var(--text-gray);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Specific Card Elements */
+.contact-number {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-color, #0a0b0d);
+    margin-bottom: 30px;
+    letter-spacing: -0.02em;
+}
+
+.qr-placeholder,
+.calendar-icon-box {
+    margin-bottom: 30px;
+    font-size: 3rem;
+    color: #ddd;
+}
+
+/* Action Buttons */
+.btn-contact-action {
+    display: inline-block;
+    width: 100%;
+    padding: 16px 0;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin-bottom: 15px;
+}
+
+/* Button Colors - Unified Brand Tone */
+.btn-phone,
+.btn-kakao,
+.btn-naver {
+    background-color: #1e2124;
+    /* Muted Graphite */
+    color: #fff;
+    border: 1px solid transparent;
+}
+
+.btn-phone:hover,
+.btn-kakao:hover,
+.btn-naver:hover {
+    background-color: var(--accent);
+    /* Antique Bronze Hover */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(140, 123, 108, 0.3);
+}
+
+.card-note {
+    font-size: 0.85rem;
+    color: #999;
+    margin-top: 15px;
+    /* Added spacing */
+}
+
+
+/* 4. Location Section */
+.location-section {
+    padding: 60px 0;
+    background-color: #fcfcfc !important;
+    /* Bright background as requested */
+    color: #1a1a1a !important;
+    /* Force dark text for this section */
+    background-image: none !important;
+}
+
+.location-section::before,
+.location-section::after {
+    display: none !important;
+    content: none !important;
+    background: transparent !important;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a1a !important;
+    /* Ensure dark */
+}
+
+.map-wrapper {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background-color: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.map-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(10%);
+}
+
+.map-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.btn-map-link {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 15px 30px;
+    border-radius: 50px;
+    color: #1a1a1a;
+    font-weight: 600;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-map-link:hover {
+    transform: scale(1.05);
+    background-color: #fff;
+}
+
+.location-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.info-item {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    border: 1px solid #eee;
+    /* Definition against white bg */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+    /* Soft shadow */
+}
+
+.info-item i {
+    font-size: 1.5rem;
+    color: var(--accent);
+    margin-top: 5px;
+}
+
+.info-content h4 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+    /* Ensure dark */
+}
+
+.info-content p {
+    color: #4a4a4a;
+    /* Ensure dark gray */
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.sub-text {
+    font-size: 0.9rem;
+    color: #888;
+    margin-top: 5px;
+}
+
+@media screen and (min-width: 768px) {
+    .intro-title {
+        font-size: 2rem;
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .contact-card {
+        padding: 44px 26px;
+    }
+
+    .map-wrapper {
+        height: 360px;
+    }
+
+    .location-info {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    .page-hero {
+        padding-top: 140px;
+        padding-bottom: 60px;
+        min-height: 400px;
+    }
+
+    .intro-title {
+        font-size: 2.2rem;
+    }
+
+    .contact-cards-section {
+        padding: 60px 0 100px;
+    }
+
+    .contact-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+    }
+
+    .map-wrapper {
+        height: 450px;
+    }
+}
