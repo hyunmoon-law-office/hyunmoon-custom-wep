@@ -1,16 +1,21 @@
 /* --- Floating Action Menu (Right Side) --- */
 .floating-action-menu {
     position: fixed;
+    bottom: 0;
+    top: auto;
     right: 0;
-    top: 50%;
-    transform: translateY(-50%);
+    left: 0;
+    transform: none;
     z-index: 900;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     background: rgba(20, 20, 20, 0.95);
     border: 1px solid var(--border);
     border-right: none;
-    border-radius: 8px 0 0 8px;
+    border-radius: 0;
+    border-left: none;
+    border-bottom: none;
+    border-top: 1px solid var(--border);
     overflow: hidden;
     backdrop-filter: blur(10px);
 }
@@ -20,11 +25,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 70px;
-    height: 70px;
+    width: auto;
+    height: 60px;
+    flex: 1;
     background: transparent;
     border: none;
-    border-bottom: 1px solid rgba(140, 123, 108, 0.15);
+    border-bottom: none;
+    border-right: 1px solid rgba(140, 123, 108, 0.15);
     text-decoration: none;
     color: var(--text-sub);
     transition: all 0.3s ease;
@@ -32,7 +39,7 @@
 }
 
 .float-item:last-child {
-    border-bottom: none;
+    border-right: none;
 }
 
 .float-item::before {
@@ -58,9 +65,9 @@
 }
 
 .float-icon {
-    width: 24px;
-    height: 24px;
-    margin-bottom: 4px;
+    width: 20px;
+    height: 20px;
+    margin-bottom: 2px;
     transition: transform 0.3s ease;
 }
 
@@ -69,63 +76,48 @@
 }
 
 .float-label {
-    font-size: 0.65rem;
+    font-size: 0.55rem;
     font-family: var(--font-sans);
     font-weight: 500;
     letter-spacing: -0.02em;
     text-align: center;
     white-space: nowrap;
+    display: block;
 }
 
-/* Responsive: Adjust on mobile */
-@media (max-width: 768px) {
+@media (min-width: 768px) {
     .floating-action-menu {
         right: 0;
-    }
-
-    .float-item {
-        width: 60px;
-        height: 60px;
-    }
-
-    .float-icon {
-        width: 20px;
-        height: 20px;
-    }
-
-    .float-label {
-        font-size: 0.55rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .floating-action-menu {
-        bottom: 0;
-        top: auto;
-        right: 0;
-        left: 0;
-        transform: none;
-        flex-direction: row;
-        border-radius: 0;
-        border: none;
+        top: 50%;
+        bottom: auto;
+        left: auto;
+        transform: translateY(-50%);
+        flex-direction: column;
+        border-radius: 8px 0 0 8px;
+        border-left: 1px solid var(--border);
         border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
     }
 
     .float-item {
-        flex: 1;
-        width: auto;
-        height: 60px;
-        border-bottom: none;
-        border-right: 1px solid rgba(140, 123, 108, 0.15);
+        width: 70px;
+        height: 70px;
+        flex: none;
+        border-right: none;
+        border-bottom: 1px solid rgba(140, 123, 108, 0.15);
     }
 
     .float-item:last-child {
-        border-right: none;
+        border-bottom: none;
+    }
+
+    .float-icon {
+        width: 24px;
+        height: 24px;
+        margin-bottom: 4px;
     }
 
     .float-label {
-        display: block;
-        font-size: 0.55rem;
-        margin-top: 2px;
+        font-size: 0.65rem;
     }
 }
