@@ -11,6 +11,27 @@
     gap: 30px;
     padding-bottom: 30px;
     border-bottom: 1px solid #222;
+    text-align: left;
+}
+
+.footer-col {
+    text-align: left;
+}
+
+.col-title {
+    text-align: left;
+}
+
+.col-list {
+    text-align: left;
+}
+
+.col-list li {
+    text-align: left;
+}
+
+.col-text {
+    text-align: left;
 }
 
 .footer-logo h3 {
