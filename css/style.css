@@ -25,7 +25,7 @@
     --container-max: 1400px;
     --container-pad: 5vw;
     --header-h: 60px;
-    --header-h-compact: 56px;
+    --header-h-compact: 60px;
     --section-pad-y: 80px;
     --grid-gap: 24px;
 }
@@ -138,9 +138,17 @@ h3 {
     flex-shrink: 0;
     display: flex;
     align-items: center;
+    height: 100%;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+    height: 100%;
 }
 
 .logo-img {
+    display: block;
     height: auto;
     width: 120px;
     transition: width 0.4s ease;
@@ -372,12 +380,15 @@ h3 {
 .m-menu-footer .btn-contact {
     width: 100%;
     justify-content: center;
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    border-radius: 6px;
 }
 
 @media screen and (min-width: 1024px) {
     :root {
         --header-h: 90px;
-        --header-h-compact: 70px;
+        --header-h-compact: 90px;
     }
 
     .header-actions {
