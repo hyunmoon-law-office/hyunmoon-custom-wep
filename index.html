@@ -54,11 +54,22 @@
     {
         "@context": "https://schema.org",
         "@type": "LegalService",
+        "@id": "https://www.hyunmoon.com/#legalservice",
         "name": "법률사무소 현문",
-        "url": "https://www.hyunmoon.com",
+        "alternateName": "현문 법률사무소",
+        "url": "https://www.hyunmoon.com/",
         "logo": "https://www.hyunmoon.com/assets/images/hyunmoon_logo_w.png",
-        "description": "안산 이혼, 형사, 민사 분야 전문 법률사무소",
-        "telephone": "031-492-0518",
+        "image": "https://www.hyunmoon.com/assets/images/hyunmoon_logo_shared.png",
+        "description": "경기도 안산시 단원구에서 이혼·가사, 형사·성범죄, 민사 사건을 다루는 법률사무소 현문. 대표변호사 임동은이 직접 상담하고 소송을 수행합니다.",
+        "telephone": "+82-31-492-0518",
+        "founder": {
+            "@type": "Person",
+            "@id": "https://www.hyunmoon.com/introduction.html#attorney",
+            "name": "임동은",
+            "jobTitle": "대표변호사",
+            "worksFor": { "@type": "LegalService", "name": "법률사무소 현문" },
+            "url": "https://www.hyunmoon.com/introduction.html"
+        },
         "address": {
             "@type": "PostalAddress",
             "streetAddress": "경기도 안산시 단원구 원본로 44, 퍼스트타운 3층",
@@ -71,8 +82,66 @@
             "latitude": "37.3219",
             "longitude": "126.8308"
         },
-        "areaServed": ["이혼", "형사", "민사"],
-        "serviceType": "법률 상담 및 소송 대리"
+        "areaServed": [
+            { "@type": "City", "name": "안산시" },
+            { "@type": "AdministrativeArea", "name": "경기도" },
+            { "@type": "Country", "name": "대한민국" }
+        ],
+        "serviceType": ["이혼·가사 소송", "형사·성범죄 변호", "민사·부동산 소송", "법률 상담 및 소송 대리"],
+        "knowsAbout": [
+            "이혼", "재산분할", "양육비", "위자료", "상간자 위자료 청구",
+            "가사소송", "형사 변호", "성범죄", "민사 소송", "가압류·가처분", "사해행위취소"
+        ],
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "법률사무소 현문 업무 분야",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "이혼·가사 사건",
+                        "description": "협의이혼·재판이혼, 재산분할, 양육비·친권, 상간자 위자료 청구",
+                        "url": "https://www.hyunmoon.com/practice-areas.html"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "형사·성범죄 사건",
+                        "description": "경찰 조사 동행·변호인 참여, 구속·영장 대응, 형사 재판 변호",
+                        "url": "https://www.hyunmoon.com/practice-areas.html"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "민사·부동산 사건",
+                        "description": "손해배상, 가압류·가처분, 사해행위취소, 부동산·계약 분쟁",
+                        "url": "https://www.hyunmoon.com/practice-areas.html"
+                    }
+                }
+            ]
+        },
+        "sameAs": [
+            "https://hyunmoon.tistory.com/",
+            "https://hyunmoon4.wordpress.com/"
+        ]
+    }
+    </script>
+
+    <!-- Structured Data (JSON-LD): WebSite -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://www.hyunmoon.com/#website",
+        "url": "https://www.hyunmoon.com/",
+        "name": "법률사무소 현문",
+        "inLanguage": "ko-KR",
+        "publisher": { "@id": "https://www.hyunmoon.com/#legalservice" }
     }
     </script>
 
