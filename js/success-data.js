@@ -5,6 +5,15 @@
 const SUCCESS_DATA = [
     // Divorce Cases
     {
+        id: 11,
+        category: "divorce",
+        badge: "이혼 · 재산분할",
+        title: "재산분할 포기 각서에도 위자료 없이 이혼, 재산분할 1억 원 확보",
+        summary: "부정행위 의혹으로 재산분할 포기 각서까지 쓴 불리한 상황에서 상간 청구의 입증 부족을 다투어 방어하고, 사전 포기의 효력 한계와 기여도를 주장해 1억 원을 확보했습니다.",
+        result: "재산분할 1억 원",
+        date: "2026.12.14"
+    },
+    {
         id: 1,
         category: "divorce",
         badge: "재산분할",
