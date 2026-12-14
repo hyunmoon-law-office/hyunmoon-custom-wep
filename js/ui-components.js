@@ -20,6 +20,7 @@ const UIComponents = {
                     <li class="gnb-item" data-path="introduction.html"><a href="introduction.html">현문 소개</a></li>
                     <li class="gnb-item" data-path="practice-areas.html"><a href="practice-areas.html">업무 분야</a></li>
                     <li class="gnb-item" data-path="success-cases.html"><a href="success-cases.html">승소 사례</a></li>
+                    <li class="gnb-item" data-path="column.html"><a href="column.html">법률 칼럼</a></li>
                     <li class="gnb-item" data-path="consultation.html"><a href="consultation.html#location">오시는 길</a></li>
                 </ul>
             </nav>
@@ -58,6 +59,7 @@ const UIComponents = {
                 <li class="m-gnb-item"><a href="introduction.html">현문 소개</a></li>
                 <li class="m-gnb-item"><a href="practice-areas.html">업무 분야</a></li>
                 <li class="m-gnb-item"><a href="success-cases.html">승소 사례</a></li>
+                <li class="m-gnb-item"><a href="column.html">법률 칼럼</a></li>
                 <li class="m-gnb-item"><a href="consultation.html#location">오시는 길</a></li>
             </ul>
         </nav>
