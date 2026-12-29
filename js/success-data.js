@@ -90,6 +90,15 @@ const SUCCESS_DATA = [
 
     // Civil Cases
     {
+        id: 13,
+        category: "civil",
+        badge: "민사 · 손해배상",
+        title: "층간소음 손해배상 청구, 가족 4명 각 1,000만 원 인정",
+        summary: "층간소음으로 정신적 피해를 입은 가족 4명을 대리해 손해배상 청구 소송을 진행했고, 가족 구성원 전원이 각 1,000만 원씩 총 4,000만 원을 인정받았습니다.",
+        result: "총 4,000만 원 인정",
+        date: "2026.12.30"
+    },
+    {
         id: 8,
         category: "civil",
         badge: "손해배상",
