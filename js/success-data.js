@@ -52,6 +52,15 @@ const SUCCESS_DATA = [
 
     // Criminal Cases
     {
+        id: 12,
+        category: "criminal",
+        badge: "형사 · 마약",
+        title: "대마 흡연 혐의 외국인, 공범 구속 사안에서 집행유예 선고",
+        summary: "다른 피고인들이 구속된 중한 사안이었으나, 초기부터 사실관계를 정리하고 수사에 적극 협조한 점과 유리한 양형 사유를 설득력 있게 소명해 실형을 피했습니다.",
+        result: "집행유예",
+        date: "2026.12.30"
+    },
+    {
         id: 5,
         category: "criminal",
         badge: "성범죄",
